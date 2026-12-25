@@ -1,0 +1,5 @@
+# Runtime: Python 3.10+ standard library only (http.server, urllib, json, ...).
+# Optional, only for regenerating paper figures: Pillow (already available in
+# the bundled DSH Python runtime). No third-party runtime packages are required.
+# Optional, only for rebuilding the demo MP4: imageio-ffmpeg (installed locally
+# into .video-tools by the command in README).

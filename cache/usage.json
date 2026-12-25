@@ -1,0 +1,8 @@
+{
+  "calls": 1011,
+  "prompt_tokens": 360470,
+  "completion_tokens": 29312,
+  "total_tokens": 389782,
+  "estimated_cny": 0.095544,
+  "note": "connectivity probe"
+}

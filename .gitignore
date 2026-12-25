@@ -1,0 +1,21 @@
+# Credentials and caches: never commit
+.secrets/
+.env
+.env.*
+*.key
+# Keep the compact, non-secret LLM guidance/usage needed for offline demos.
+# Raw API responses and browser scratch data remain ignored.
+cache/*
+!cache/guidance/
+!cache/guidance/*.jsonl
+!cache/usage.json
+!cache/ga_union2_sims3_results.json
+!cache/ga_union2_sims3_noret_results.json
+.venv/
+.video-tools/
+.tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+.DS_Store

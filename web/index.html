@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid-KGQA · 可追溯知识图谱多跳问答</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">H</span>
+        <span>Hybrid-KGQA</span>
+      </div>
+      <nav class="topnav">
+        <span class="nav-pill active">问答演示</span>
+        <span class="nav-pill">A 路线</span>
+        <span class="nav-pill">课程项目</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> 人工智能课程论文 · A 路线方法型</div>
+        <h1>让每一步推理，<br><span>都有迹可循。</span></h1>
+        <p class="hero-lead">从知识图谱出发的多跳问答：A* 找路径，MCTS 探索分支，遗传算法调权重，大模型做语义引导，对比检索与置信度校准让回答更可靠。</p>
+        <div class="chips">
+          <span class="chip">A* 启发式搜索</span>
+          <span class="chip">MCTS</span>
+          <span class="chip">遗传算法</span>
+          <span class="chip">LLM 语义引导</span>
+          <span class="chip">对比检索</span>
+          <span class="chip">置信度校准</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">495<span>/500</span></div>
+        <div class="hero-stat-label">测试集答案集精确匹配</div>
+        <div class="hero-stat-sub">平均评估路径比 BFS 减少约 75%</div>
+      </div>
+    </section>
+
+    <section class="panel query-panel">
+      <div class="panel-title-row">
+        <div>
+          <div class="kicker">ASK THE GRAPH</div>
+          <h2>选择或输入一个两跳问题</h2>
+        </div>
+        <div class="hint">用 <code>[实体]</code> 标出起点 · 数据：MetaQA 2-hop</div>
+      </div>
+      <form id="query-form" class="query-form">
+        <label class="field-label" for="example-select">演示样例</label>
+        <select id="example-select" aria-label="演示样例"></select>
+        <label class="field-label" for="question-input">问题文本</label>
+        <div class="query-row">
+          <input id="question-input" type="text" autocomplete="off" spellcheck="false" placeholder="例如：the movies starred by [Clifford Rose] were written by who">
+          <button type="submit" id="run-btn">开始推理 <span class="arrow">→</span></button>
+        </div>
+      </form>
+      <div class="fineprint">演示环境使用预置题目的缓存语义分数，不会为每次点击额外消耗 API tokens。</div>
+      <div id="form-error" class="form-error" hidden></div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="answer-banner panel" id="answer-banner">
+        <div class="answer-main">
+          <div class="kicker">ANSWER · 图谱约束下的答案</div>
+          <div class="question-echo" id="question-echo"></div>
+          <div class="answer-line">
+            <span class="answer-label" id="answer-label">最终答案</span>
+            <span class="answer-text" id="answer-text"></span>
+          </div>
+          <div class="answer-note" id="answer-note"></div>
+        </div>
+        <div class="confidence-wrap">
+          <div class="ring" id="confidence-ring"><div class="ring-inner"><span id="confidence-value">—</span><small>置信度</small></div></div>
+          <div class="confidence-caption" id="confidence-caption">已校准</div>
+        </div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric"><div class="metric-label">推理链</div><div class="metric-value" id="metric-chain">—</div></div>
+        <div class="metric"><div class="metric-label">评估路径</div><div class="metric-value" id="metric-paths">—</div></div>
+        <div class="metric"><div class="metric-label">BFS 全部路径</div><div class="metric-value" id="metric-bfs">—</div></div>
+        <div class="metric"><div class="metric-label">搜索节省</div><div class="metric-value" id="metric-saved">—</div></div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel path-panel">
+          <div class="panel-head">
+            <div><div class="kicker">REASONING PATH</div><h3>推理链</h3></div>
+            <span class="status-tag" id="path-status">2 hops</span>
+          </div>
+          <div class="topic-row"><span class="topic-label">起点实体</span><span class="topic-chip" id="topic-chip"></span></div>
+          <div id="steps" class="steps"></div>
+          <div class="subhead">支撑推理的图谱三元组</div>
+          <div id="triple-list" class="triple-list"></div>
+        </div>
+
+        <div class="panel candidate-panel">
+          <div class="panel-head">
+            <div><div class="kicker">RERANKING</div><h3>候选关系链打分</h3></div>
+            <span class="mini-note">得分越高，越可能匹配问题</span>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+          <div class="subhead">本次路线使用的特征</div>
+          <div id="feature-grid" class="feature-grid"></div>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel evidence-panel">
+          <div class="panel-head">
+            <div><div class="kicker">CONTRASTIVE RETRIEVAL</div><h3>对比检索证据</h3></div>
+            <span class="mini-note">相似训练题 · 正例 / 反例</span>
+          </div>
+          <div class="evidence-columns">
+            <div><div class="evidence-title positive">正例 · 支持该关系链</div><div id="positive-evidence" class="evidence-list"></div></div>
+            <div><div class="evidence-title negative">反例 · 对照该关系链</div><div id="negative-evidence" class="evidence-list"></div></div>
+          </div>
+          <div class="subhead">大模型给出的候选关系链 <span class="mini-inline" id="guidance-source"></span></div>
+          <div id="llm-chains" class="llm-chains"></div>
+        </div>
+
+        <div class="panel telemetry-panel">
+          <div class="panel-head">
+            <div><div class="kicker">SEARCH TELEMETRY</div><h3>搜索过程</h3></div>
+            <span class="status-tag" id="grounded-tag">100% KG grounded</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry"><span>总候选关系序列</span><strong id="t-all">—</strong></div>
+            <div class="telemetry"><span>A* 找到</span><strong id="t-astar">—</strong></div>
+            <div class="telemetry"><span>MCTS 探索</span><strong id="t-mcts">—</strong></div>
+            <div class="telemetry"><span>最终候选池</span><strong id="t-pool">—</strong></div>
+            <div class="telemetry"><span>MCTS 模拟次数</span><strong id="t-visits">—</strong></div>
+            <div class="telemetry"><span>校准温度 T</span><strong id="t-temp">—</strong></div>
+          </div>
+          <div class="callout">
+            大模型只参与<strong>关系层语义打分</strong>，不直接生成答案；所有答案均来自知识图谱实体。若校准置信度低于阈值 <span id="threshold-text">0.85</span>，系统拒绝作答。
+          </div>
+          <div class="result-foot" id="result-foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Hybrid-KGQA · 人工智能期末课程论文 A 路线</span>
+      <span>知识图谱：MetaQA 2-hop · 检索记忆：400 条 · 模型：qwen3.7-flash（非思考模式）</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+{
+  "seed": 1,
+  "population_size": 40,
+  "generations": 50,
+  "bounds": [
+    0.0,
+    2.5
+  ],
+  "feature_mask": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "best": {
+    "weights": [
+      0.196178,
+      1.690483,
+      2.351557,
+      1.323692,
+      0.946966,
+      0.395976
+    ],
+    "val_exact": 100,
+    "val_total": 100,
+    "val_f1": 1.0,
+    "train_exact": 296,
+    "train_total": 300,
+    "train_f1": 0.988889,
+    "generation": 2
+  },
+  "history": [
+    {
+      "generation": 0,
+      "train_exact": 295,
+      "train_fitness": 1.1315,
+      "val_exact": 99,
+      "val_f1": 0.99,
+      "best_weights": [
+        0.582711,
+        0.577166,
+        0.546953,
+        1.149009,
+        0.724454,
+        0.053724
+      ]
+    },
+    {
+      "generation": 1,
+      "train_exact": 295,
+      "train_fitness": 1.1315,
+      "val_exact": 99,
+      "val_f1": 0.99,
+      "best_weights": [
+        0.582711,
+        0.577166,
+        0.546953,
+        1.149009,
+        0.724454,
+        0.053724
+      ]
+    },
+    {
+      "generation": 2,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 3,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 4,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 5,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 6,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 7,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 8,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 9,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 10,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 11,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 12,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 13,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 14,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 15,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 16,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 17,
+      "train_exact": 296,
+      "train_fitness": 1.135,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.196178,
+        1.690483,
+        2.351557,
+        1.323692,
+        0.946966,
+        0.395976
+      ]
+    },
+    {
+      "generation": 18,
+      "train_exact": 297,
+      "train_fitness": 1.1385,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.1919,
+        1.593328,
+        2.440038,
+        1.146406,
+        0.624257,
+        0.520741
+      ]
+    },
+    {
+      "generation": 19,
+      "train_exact": 297,
+      "train_fitness": 1.1385,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.1919,
+        1.593328,
+        2.440038,
+        1.146406,
+        0.624257,
+        0.520741
+      ]
+    },
+    {
+      "generation": 20,
+      "train_exact": 297,
+      "train_fitness": 1.1385,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.1919,
+        1.593328,
+        2.440038,
+        1.146406,
+        0.624257,
+        0.520741
+      ]
+    },
+    {
+      "generation": 21,
+      "train_exact": 297,
+      "train_fitness": 1.1385,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.1919,
+        1.593328,
+        2.440038,
+        1.146406,
+        0.624257,
+        0.520741
+      ]
+    },
+    {
+      "generation": 22,
+      "train_exact": 297,
+      "train_fitness": 1.1385,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.1919,
+        1.593328,
+        2.440038,
+        1.146406,
+        0.624257,
+        0.520741
+      ]
+    },
+    {
+      "generation": 23,
+      "train_exact": 297,
+      "train_fitness": 1.1385,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.1919,
+        1.593328,
+        2.440038,
+        1.146406,
+        0.624257,
+        0.520741
+      ]
+    },
+    {
+      "generation": 24,
+      "train_exact": 297,
+      "train_fitness": 1.138833,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.188902,
+        1.595344,
+        2.439893,
+        1.159976,
+        0.866071,
+        0.228927
+      ]
+    },
+    {
+      "generation": 25,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 26,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 27,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 28,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 29,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 30,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 31,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 32,
+      "train_exact": 298,
+      "train_fitness": 1.142333,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.002907,
+        1.57354,
+        2.464867,
+        1.192561,
+        0.773809,
+        0.226693
+      ]
+    },
+    {
+      "generation": 33,
+      "train_exact": 299,
+      "train_fitness": 1.146167,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.006425,
+        1.184051,
+        2.5,
+        1.195864,
+        0.594257,
+        0.233872
+      ]
+    },
+    {
+      "generation": 34,
+      "train_exact": 299,
+      "train_fitness": 1.146167,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.006425,
+        1.184051,
+        2.5,
+        1.195864,
+        0.594257,
+        0.233872
+      ]
+    },
+    {
+      "generation": 35,
+      "train_exact": 299,
+      "train_fitness": 1.146167,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.006425,
+        1.184051,
+        2.5,
+        1.195864,
+        0.594257,
+        0.233872
+      ]
+    },
+    {
+      "generation": 36,
+      "train_exact": 299,
+      "train_fitness": 1.146167,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.006425,
+        1.184051,
+        2.5,
+        1.195864,
+        0.594257,
+        0.233872
+      ]
+    },
+    {
+      "generation": 37,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 38,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 39,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 40,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 41,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 42,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 43,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 44,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 45,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 46,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 47,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 48,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    },
+    {
+      "generation": 49,
+      "train_exact": 300,
+      "train_fitness": 1.15,
+      "val_exact": 100,
+      "val_f1": 1.0,
+      "best_weights": [
+        0.00641,
+        1.208207,
+        2.492834,
+        1.197901,
+        0.468416,
+        0.229488
+      ]
+    }
+  ],
+  "config": {
+    "mcts_simulations": 3,
+    "astar_branch": 2,
+    "retrieval_memory": 400,
+    "search_prior": "llm",
+    "mcts_reward_weights": [
+      0.6,
+      0.9,
+      0.1,
+      0,
+      0,
+      0.1
+    ]
+  }
+}
