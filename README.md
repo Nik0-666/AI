@@ -41,11 +41,12 @@ ai-kgqa-project/
 │   ├── make_samples.py         # 固定切分与随机样本
 │   ├── score_questions.py      # 批量调用 LLM（缓存 + 预算）
 │   ├── run_experiments.py      # 全部基线/消融/校准指标
-│   └── build_figures.py        # 论文图表
+│   ├── build_figures.py        # 论文图表
+│   └── record_demo.py          # Playwright 真实运行录屏 → MP4
 ├── results/                    # 指标、逐题结果、图表、界面截图
 ├── paper/                      # 课程论文 DOCX/PDF 及源稿
 ├── tests/                      # 无第三方依赖的冒烟测试
-├── cache/                      # 本地响应缓存和用量记录（不提交 Git）
+├── cache/                      # 展开的 guidance/usage 随仓库保留；原始 API 响应不入库
 ├── README.md
 └── requirements.txt            # 运行时仅依赖 Python 标准库
 ```
@@ -74,11 +75,14 @@ $env:KGQA_ALLOW_LIVE_LLM = "1"    # 明确允许在线调用
 
 首次调用新问题会请求 Qwen 平台并写入 `cache/llm/`，同时受 `QWEN_MAX_TOKENS`（默认 400000）约束。仓库不包含任何 API key；`.secrets/`、`.env`、原始 API 响应和浏览器缓存被 `.gitignore` 排除。为让克隆后的项目能离线演示和复核，`cache/guidance/*.jsonl`（LLM 返回的关系链分数）与 `cache/usage.json` 会随仓库提交；它们不含认证信息。
 
-如需重新生成演示视频（可选；仅在生成 MP4 时需要，运行时不需要）：
+DEMO 视频是**真实运行录屏**：Playwright 自动打开本地前端，选择问题、点击“开始推理”、等待后端结果并滚动查看输入输出；不是幻灯片或手工拼接的界面截图。重新录制需要本机 Edge 和可写的临时目录：
 
 ```powershell
-python -m pip install --target .video-tools imageio-ffmpeg
-python scripts/build_demo_video.py
+python -m pip install --target .video-tools playwright imageio-ffmpeg
+$env:PYTHONPATH = ".video-tools"
+$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.video-tools\pw-browsers"
+python -m playwright install ffmpeg
+python scripts/record_demo.py --port 8765
 ```
 
 ## 4. 复现 LLM 语义分数（可选）
@@ -142,7 +146,7 @@ python scripts/run_experiments.py
 
 - 论文：`paper/` 下的 DOCX 和 PDF。
 - 系统：`src/kgqa/webapp.py` + `web/`，符合前端/后台要求。
-- demo：`paper/Hybrid-KGQA_1min_demo.mp4` 是 55 秒、1280×720 的演示视频；`paper/DEMO_1min.md` 给出逐段操作、口播稿和录制提示；`results/screenshots/` 下有真实运行界面截图。
+- demo：`paper/Hybrid-KGQA_1min_demo.mp4` 是 36 秒、1280×720 的**真实网页交互录屏**（Playwright 操作本地运行中的前端，含两次推理、滚动查看路径与证据、以及拒答案例）；`paper/DEMO_1min.md` 给出逐段说明；`results/screenshots/` 下有界面截图及录屏抽帧核对图。
 - 提交前清单：`paper/SUBMISSION_CHECKLIST.md`（列出仍需填写的封面信息、GitHub 步骤与学习通提交项）。
 - GitHub：本地已组织成可提交的仓库结构；上传前只需补充作者信息与仓库地址，并确认没有 `.secrets/`、`.env`、原始 `cache/llm/` 被加入版本控制（`cache/guidance/` 与 `cache/usage.json` 为离线演示用的非敏感缓存，应保留）。
 
