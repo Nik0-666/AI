@@ -12,32 +12,25 @@
 - [x] README、实验复现脚本、冒烟测试、图表生成脚本
 - [x] 本地 Git 仓库初始化与提交（不含密钥和原始 API 缓存）
 
-## 2. 已填信息与唯一剩余项
+## 2. 已填信息
 
 以下信息已写入 `paper/cover.json`，并已重新生成论文封面和正文作者行：
 
 - 姓名：温家浩
 - 学号：202425220222
 - 专业：软件工程
+- GitHub 仓库：<https://github.com/Nik0-666/AI>
 
 学院按模板填“数学与信息学院（软件学院）”，指导教师“王美华 副教授”，拟投期刊“无”，提交日期“2027年1月”。
-
-**唯一尚待填写：GitHub 仓库网址。** 在 GitHub 建好仓库并上传后，把链接填入 `paper/cover.json` 的 `github` 字段，再重新生成封面与 PDF 即可：
-
-```powershell
-python paper/build_paper.py
-# 然后重新用 Word/WPS 导出 PDF；或让助手帮你重导
-```
 
 提交文件名按课程说明使用：`学号_姓名_论文名.docx` 或 `.pdf`。建议 PDF 与 DOCX 都保留。
 
 ## 3. GitHub 上传
 
-1. 在 GitHub 新建公开仓库，例如 `hybrid-kgqa-course-project`。
-2. 在 `ai-kgqa-project` 目录推送本地仓库（仓库已初始化并有提交）。
-3. 将 GitHub 链接填入 `paper/cover.json` 的 `github` 字段，重新生成封面与 PDF。
-4. 确认仓库没有 `.secrets/`、`.env`、`cache/llm/`；`cache/guidance/`、`cache/usage.json` 是离线演示所需的非敏感缓存，应保留。
-5. 交作业前不要公开在对话里出现过的 API key；建议在千问控制台撤销重建。
+1. 目标仓库：<https://github.com/Nik0-666/AI>。
+2. 在 `ai-kgqa-project` 目录执行 `git push -u origin master`（本地仓库已初始化并有提交）。
+3. 确认仓库没有 `.secrets/`、`.env`、`cache/llm/`；`cache/guidance/`、`cache/usage.json` 是离线演示所需的非敏感缓存，应保留。
+4. 交作业前不要公开在对话里出现过的 API key；建议在千问控制台撤销重建。
 
 ## 4. 学习通提交
 
